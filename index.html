@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pawerpet Grooming Salon — Cranbourne West</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Inter:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      /* Surfaces */
+      --canvas: #fffaf0;
+      --surface-soft: #faf5e8;
+      --surface-card: #f5f0e0;
+      --surface-strong: #ebe6d6;
+      --hairline: #e5ddc8;
+
+      /* Brand */
+      --primary: #0a0a0a;
+      --pink: #ff4d8b;
+      --teal: #3FA796;
+      --blue: #89CFF0;
+      --lavender: #b8a4ed;
+      --peach: #ffb084;
+      --ochre: #e8b94a;
+      --mint: #a4d4c5;
+      --coral: #ff6b5a;
+
+      /* Text */
+      --ink: #0a0a0a;
+      --body-strong: #1a1a1a;
+      --body: #3a3a3a;
+      --muted: #6a6a6a;
+      --muted-soft: #9a9a9a;
+      --on-primary: #ffffff;
+
+      /* Radius */
+      --r-xs: 6px;
+      --r-sm: 8px;
+      --r-md: 12px;
+      --r-lg: 16px;
+      --r-xl: 24px;
+      --r-pill: 9999px;
+
+      /* Spacing */
+      --sp-xxs: 4px;
+      --sp-xs: 8px;
+      --sp-sm: 12px;
+      --sp-md: 16px;
+      --sp-lg: 24px;
+      --sp-xl: 32px;
+      --sp-xxl: 48px;
+      --sp-section: 96px;
+
+      --font-display: 'Fredoka', 'Inter', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--canvas);
+      color: var(--body);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--coral);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    section {
+      padding: var(--sp-section) 0;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.5px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: var(--sp-sm);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 16px;
+      height: 2px;
+      background: var(--coral);
+      display: inline-block;
+      border-radius: 2px;
+    }
+
+    /* ---------- Nav ---------- */
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-img {
+      width: 50px;
+      /* Adjust as needed */
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      height: 72px;
+    }
+
+    .top-nav .wrap {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .logo .paw {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+    }
+
+    .logo .sub {
+      font-size: 10px;
+      letter-spacing: 2px;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: block;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--body-strong);
+    }
+
+    .nav-links a:hover {
+      color: var(--coral);
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-phone {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hamburger span,
+    .hamburger::before,
+    .hamburger::after {
+      display: none;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 22px;
+      border-radius: var(--r-md);
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: transform .15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-secondary {
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .btn-on-color {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 56px;
+      align-items: center;
+      padding-top: 64px;
+      padding-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.03;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--coral);
+    }
+
+    .hero p.lead {
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--body);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .stars {
+      color: var(--ochre);
+      font-size: 16px;
+      letter-spacing: 1px;
+    }
+
+    .hero-illustration-card {
+      background: var(--surface-soft);
+      border-radius: var(--r-xl);
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-illustration-card svg {
+      width: 88%;
+      height: 88%;
+    }
+
+    /* ---------- Section headers ---------- */
+    .section-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+
+    .section-head h2 {
+      font-size: 44px;
+      letter-spacing: -1.5px;
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .section-head.center {
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .section-head.center .eyebrow {
+      justify-content: center;
+    }
+
+    .section-head.center .eyebrow::before {
+      display: none;
+    }
+
+    /* ---------- About ---------- */
+
+    .about .wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-badge {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      border-radius: 24px;
+      display: block;
+    }
+
+    .stat {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background: #e8b94a;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      margin-top: 1rem;
+      text-align: center;
+      color: #666;
+    }
+
+    .stat-label p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--body-strong);
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+    }
+
+    .about {
+      background: var(--surface-soft);
+    }
+
+    .about-badge svg {
+      width: 100%;
+      height: auto;
+      margin-bottom: auto;
+    }
+
+    .about-badge .stat {
+      font-family: var(--font-display);
+      font-size: 40px;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+
+    .about-badge .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .about-copy p {
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--body-strong);
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-copy .signoff {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--ink);
+      margin-top: 28px;
+    }
+
+    /* ---------- Services ---------- */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .service-card {
+      border-radius: var(--r-xl);
+      padding: var(--sp-xl);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-card.wide {
+      grid-column: span 4;
+    }
+
+    .service-card .badge {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: var(--r-pill);
+      background: rgba(255, 255, 255, .35);
+      margin-bottom: 16px;
+    }
+
+    .service-card h3 {
+      font-size: 24px;
+      letter-spacing: -0.4px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .service-card .note {
+      font-size: 13px;
+      opacity: .75;
+      margin-bottom: 18px;
+    }
+
+    .service-card .includes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .service-card .includes span {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .service-card .includes span::before {
+      content: "🐾";
+      font-size: 11px;
+    }
+
+    .price-table {
+      background: rgba(255, 255, 255, .5);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+      margin-top: auto;
+    }
+
+    .card-teal .price-table,
+
+    .card-pink .price-table {
+      background: rgba(255, 255, 255, .12);
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .price-row:not(:last-child) {
+      border-bottom: 1px solid rgba(0, 0, 0, .08);
+    }
+
+    .card-teal .price-row:not(:last-child),
+    .card-pink .price-row:not(:last-child) {
+      border-bottom: 1px solid rgba(255, 255, 255, .14);
+    }
+
+    .price-row .amt {
+      font-weight: 600;
+    }
+
+    .card-pink {
+      background: var(--pink);
+      color: var(--ink);
+    }
+
+    .card-teal {
+      background: var(--blue);
+      color: var(--ink);
+    }
+
+    .card-lavender {
+      background: var(--lavender);
+      color: var(--ink);
+    }
+
+    .card-peach {
+      background: var(--peach);
+      color: var(--ink);
+    }
+
+    .card-ochre {
+      background: var(--ochre);
+      color: var(--ink);
+    }
+
+    .card-cream {
+      background: var(--surface-card);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .extra-fee-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 40px;
+    }
+
+    .extra-fee-grid .price-row {
+      padding: 12px 0;
+    }
+
+    /* ---------- Testimonials ---------- */
+    .testimonials {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    .testimonials .section-head h2,
+    .testimonials .eyebrow {
+      color: #fff;
+    }
+
+    .testimonials .eyebrow {
+      color: var(--mint);
+    }
+
+    .testimonials .eyebrow::before {
+      background: var(--mint);
+    }
+
+    .testimonials .section-head p {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .t-carousel {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .t-track {
+      display: flex;
+      gap: 24px;
+      transition: transform .5s cubic-bezier(.65, 0, .35, 1);
+    }
+
+    .t-card {
+      flex: 0 0 calc((100% - 48px)/3);
+      background: rgba(255, 255, 255, .06);
+      border: 1px solid rgba(255, 255, 255, .14);
+      border-radius: var(--r-lg);
+      padding: var(--sp-lg);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .t-card .stars {
+      color: var(--ochre);
+    }
+
+    .t-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, .9);
+      flex: 1;
+    }
+
+    .t-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .t-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--peach);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .t-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .t-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .t-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 32px;
+    }
+
+    .t-dots button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .3);
+    }
+
+    .t-dots button.active {
+      background: #fff;
+      width: 22px;
+      border-radius: 4px;
+      transition: width .3s;
+    }
+
+    /* ---------- Portfolio ---------- */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .p-tile {
+      aspect-ratio: 1/1;
+      border-radius: var(--r-lg);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 18px;
+      overflow: hidden;
+    }
+
+    .p-tile .p-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      position: relative;
+      z-index: 2;
+      background: rgba(0, 0, 0, .32);
+      padding: 5px 10px;
+      border-radius: var(--r-pill);
+    }
+
+   .p-tile img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.p-tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.45),
+        rgba(0,0,0,.1) 50%,
+        transparent
+    );
+    z-index: 1;
+}
+
+.p-label {
+    position: relative;
+    z-index: 2;
+}
+
+    .portfolio-note {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      background: var(--surface-card);
+      border-radius: var(--r-lg);
+      padding: 20px 24px;
+      flex-wrap: wrap;
+    }
+
+    .portfolio-note p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-band {
+      background: var(--surface-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 24px;
+    }
+
+    .contact-info {
+      background: var(--ink);
+      color: #fff;
+      border-radius: var(--r-xl);
+      padding: var(--sp-xl);
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-info h3 {
+      color: #fff;
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .contact-info p.small {
+      color: rgba(255, 255, 255, .6);
+      font-size: 14px;
+    }
+
+    .c-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .c-item .ic {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, .1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      font-size: 16px;
+    }
+
+    .c-item .c-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, .45);
+      margin-bottom: 3px;
+    }
+
+    .c-item .c-val {
+      font-size: 15px;
+      font-weight: 500;
+    }
+
+    .contact-info .btn-primary {
+      background: var(--coral);
+    }
+
+    .map-frame {
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      height: 100%;
+      min-height: 420px;
+      border: 1px solid var(--hairline);
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: var(--surface-soft);
+      padding-top: var(--sp-xxl);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .footer-brand .logo {
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 280px;
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .footer-col a:hover {
+      color: var(--coral);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0 40px;
+      font-size: 13px;
+      color: var(--muted-soft);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .mountain-strip {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-card.wide {
+        grid-column: span 2;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width:860px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero .wrap {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+        letter-spacing: -1.2px;
+      }
+
+      .hero-illustration-card {
+        order: -1;
+        aspect-ratio: 16/11;
+      }
+
+      .about .wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .about-badge {
+        order: -1;
+        aspect-ratio: 16/9;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card.wide {
+        grid-column: span 1;
+      }
+
+      .t-card {
+        flex: 0 0 100%;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .map-frame {
+        min-height: 300px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .section-head h2 {
+        font-size: 32px;
+      }
+    }
+
+    @media (max-width:520px) {
+      .wrap {
+        padding: 0 20px;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .extra-fee-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-phone {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <header class="top-nav">
+    <div class="wrap">
+      <a href="#top" class="logo">
+        <img src="logo.png" alt="Pawerpet Grooming Salon Logo" class="logo-img">
+        <span>
+          Pawerpet
+          <span class="sub">Grooming Salon</span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#services">Services &amp; Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-phone" href="tel:0426671341">0426 671 341</a>
+        <a href="#contact" class="btn btn-primary">Book a groom</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Cranbourne West · Home-Based Studio</div>
+        <h1>Groomed with love,<br>trusted by <em>paws</em>.</h1>
+        <p class="lead">A cozy, home-based grooming studio giving every breed a personalised, stylish cut with
+          patience, care and love, just like family.</p>
+        <div class="hero-actions">
+          <a href="#services" class="btn btn-primary">See services &amp; pricing</a>
+          <a href="#contact" class="btn btn-secondary">Contact us</a>
+        </div>
+        <div class="hero-trust">
+          <span class="stars">★★★★★</span>
+          <span>5.0 rating from 36 Google reviews</span>
+        </div>
+      </div>
+      <div>
+        <img src="logo.png" alt="" style=" width: 80%;">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+
+      <div class="about-badge">
+        <img src="about.jpeg" alt="About Pawerpet Grooming Salon" class="about-img">
+        <div class="stat">5+ yrs</div>
+      </div>
+
+      <!-- <div class="stat-label">
+        Hands-on grooming experience
+      </div> -->
+
+      <div class="stat-label">
+        <div class="eyebrow">Our story</div>
+
+        <h2 style="font-size:36px; letter-spacing:-1px; margin-bottom:20px; text-align: left;">
+          A studio that treats every pet like family
+        </h2>
+
+        <p style="text-align: justify;">
+          We are a cozy, home-based pet grooming studio specialising in stylish cuts for a wide variety of breeds. With
+          extensive grooming experience, we take pride in creating personalised looks for every furry friend.
+        </p>
+        <p style="text-align: justify  ;">
+          Each pet is treated with patience, care, and love, just like a member of the family. We strive to provide a
+          calm, comfortable environment where your pet can look and feel their best.
+        </p>
+
+        <p class="signoff" style="text-align: left;">
+          You're warmly welcome to visit us. 🐾
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SERVICES & PRICING -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">Services &amp; pricing</div>
+        <h2>Every service, priced by size</h2>
+        <p>Pricing scales gently from extra small to giant breeds. Not sure what your pup needs? Give us a call and
+          we'll recommend the right service.</p>
+      </div>
+
+      <div class="services-grid">
+
+        <div class="service-card card-pink">
+          <span class="badge">No body trim</span>
+          <h3>Wash &amp; Dry</h3>
+          <div class="includes">
+            <span>Blow dry &amp; brush out their coat</span>
+            <span>Hand wash with pet shampoo &amp; conditioner</span>
+          </div>
+          <div class="price-table">
+            <div class="price-row"><span>Extra Small &lt;5kg</span><span class="amt">$50</span></div>
+            <div class="price-row"><span>Small 5–10kg</span><span class="amt">$60</span></div>
+            <div class="price-row"><span>Medium 10–15kg</span><span class="amt">$70</span></div>
+            <div class="price-row"><span>Large 15–20kg</span><span class="amt">$90</span></div>
+            <div class="price-row"><span>Extra Large 20–25kg</span><span class="amt">$100</span></div>
+            <div class="price-row"><span>Giant 25–35kg</span><span class="amt">$120</span></div>
+          </div>
+        </div>
+
+        <div class="service-card card-lavender">
+          <span class="badge">Wash tidy</span>
+          <h3>Basic Grooming</h3>
+          <div class="includes">
+            <span>Nail & Tail clipped</span><span>Ears &amp; eyes cleaning</span>
+            <span>Trim between paw pads</span><span>Hygiene area clipped</span><span>Hand wash &amp; blow dry</span>
+          </div>
+          <div class="price-table">
+            <div class="price-row"><span>Extra Small &lt;5kg</span><span class="amt">$65</span></div>
+            <div class="price-row"><span>Small 5–10kg</span><span class="amt">$75</span></div>
+            <div class="price-row"><span>Medium 10–15kg</span><span class="amt">$90</span></div>
+            <div class="price-row"><span>Large 15–20kg</span><span class="amt">$100</span></div>
+            <div class="price-row"><span>Extra Large 20–25kg</span><span class="amt">$120</span></div>
+            <div class="price-row"><span>Giant 25–35kg</span><span class="amt">$140</span></div>
+          </div>
+        </div>
+
+        <div class="service-card card-teal">
+          <span class="badge">Most popular</span>
+          <h3>Full Grooming</h3>
+          <div class="includes">
+            <span>Nail &amp; tail clipped</span><span>Ears &amp; eyes cleaning</span><span>Trim between paw pads</span>
+            <span>Hygiene area clipped</span><span>Full body trim &amp; clip</span><span>Hand wash &amp; blow dry</span>
+          </div>
+          <div class="price-table">
+            <div class="price-row"><span>Extra Small &lt;5kg</span><span class="amt">$90</span></div>
+            <div class="price-row"><span>Small 5–10kg</span><span class="amt">$105</span></div>
+            <div class="price-row"><span>Medium 10–15kg</span><span class="amt">$120</span></div>
+            <div class="price-row"><span>Large 15–20kg</span><span class="amt">$140</span></div>
+            <div class="price-row"><span>Extra Large 20–25kg</span><span class="amt">$155</span></div>
+            <div class="price-row"><span>Giant 25–35kg</span><span class="amt">$175</span></div>
+          </div>
+        </div>
+
+        <div class="service-card card-peach">
+          <span class="badge">Long clipper style ≤13mm · fur ≤22mm</span>
+          <h3>Hand Stripping</h3>
+          <div class="includes">
+            <span>Nail &amp; tail clipped</span><span>Ears &amp; eyes cleaning</span><span>Trim between paw pads</span>
+            <span>Hygiene area clipped</span><span>Face scissor tidy finish</span><span>Full body trim &amp; clip</span>
+          </div>
+          <div class="price-table">
+            <div class="price-row"><span>Extra Small &lt;5kg</span><span class="amt">$105</span></div>
+            <div class="price-row"><span>Small 5–10kg</span><span class="amt">$115</span></div>
+            <div class="price-row"><span>Medium 10–15kg</span><span class="amt">$140</span></div>
+            <div class="price-row"><span>Large 15–20kg</span><span class="amt">$160</span></div>
+            <div class="price-row"><span>Extra Large 20–25kg</span><span class="amt">$175</span></div>
+            <div class="price-row"><span>Giant 25–35kg</span><span class="amt">$200</span></div>
+          </div>
+        </div>
+
+        <div class="service-card card-cream wide">
+          <span class="badge" style="background:var(--surface-strong);">Add-ons</span>
+          <h3>Extra Fees</h3>
+          <p class="note">Add any of these on to your grooming appointment.</p>
+          <div class="extra-fee-grid">
+            <div class="price-row"><span>Anal gland</span><span class="amt">$10</span></div>
+            <div class="price-row"><span>Teeth brush</span><span class="amt">$15</span></div>
+            <div class="price-row"><span>Nail clipping</span><span class="amt">$15</span></div>
+            <div class="price-row"><span>Flea shampoo</span><span class="amt">$15</span></div>
+            <div class="price-row"><span>Matted coat</span><span class="amt">From $10</span></div>
+            <div class="price-row"><span>Undercoat removal</span><span class="amt">From $10</span></div>
+            <div class="price-row"><span>Face minor trimming</span><span class="amt">From $20</span></div>
+            <div class="price-row"><span>Fluffy legs</span><span class="amt">$20 (S/M/L) – $40 (L–G)</span></div>
+            <div class="price-row"><span>Poodle feet / face</span><span class="amt">$20 (S/M/L) – $40 (L–G)</span></div>
+          </div>
+        </div>
+
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="reviews">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">Google reviews</div>
+        <h2>Loved by pets &amp; their people</h2>
+        <p>★★★★★ 5.0 average from 36 Google reviews</p>
+      </div>
+
+      <div class="t-carousel">
+        <div class="t-track" id="tTrack">
+          <div class="t-card">
+            <span class="stars">★★★★★</span>
+            <p>"I'm absolutely thrilled with the dog grooming service I received! The attention to detail and gentle
+              handling made all the difference."</p>
+            <div class="t-person">
+              <div class="t-avatar">P</div>
+              <div>
+                <div class="t-name">Pradeep Panguluri</div>
+                <div class="t-sub">Google review</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card">
+            <span class="stars">★★★★★</span>
+            <p>"My puppy was well groomed thanks to their amazing work — such a calm and caring approach with
+              first-timers."</p>
+            <div class="t-person">
+              <div class="t-avatar">N</div>
+              <div>
+                <div class="t-name">Nimasha Senadheera</div>
+                <div class="t-sub">Google review</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card">
+            <span class="stars">★★★★★</span>
+            <p>"Highly recommend to anyone looking for quality pet grooming! Professional, friendly, and my dog looked
+              fantastic."</p>
+            <div class="t-person">
+              <div class="t-avatar">S</div>
+              <div>
+                <div class="t-name">Sergio Chen</div>
+                <div class="t-sub">Google review</div>
+              </div>
+            </div>
+          </div>
+          <div class="t-card">
+            <span class="stars">★★★★★</span>
+            <p>"A genuinely home-like, comfortable environment — you can tell every pet is treated like family here."
+            </p>
+            <div class="t-person">
+              <div class="t-avatar">G</div>
+              <div>
+                <div class="t-name">Google Customer</div>
+                <div class="t-sub">Google review</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="t-dots" id="tDots"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head center">
+        <div class="eyebrow">Portfolio</div>
+        <h2>Fresh from the grooming table</h2>
+        <p>A peek at recent transformations, see even more on <a href="https://www.instagram.com/pawerpet.grooming/" target="_blank" rel="noopener"><b>Instagram ↗</b> </a>
+</p>
+      </div>
+
+      <div class="portfolio-grid">
+        <div class="p-tile">
+          <img src="poodle.png" alt="Poodle trim">
+          <span class="p-label">Poodle trim</span>
+        </div>
+        <div class="p-tile">
+          <img src="fullcut.png" alt="Full groom">
+          <span class="p-label">Full groom</span>
+        </div>
+
+        <div class="p-tile">
+          <img src="handstrip.png" alt="Hand strip">
+          <span class="p-label">Hand strip</span>
+        </div>
+
+        <div class="p-tile">
+          <img src="first.png" alt="Puppy's first groom">
+          <span class="p-label">Puppy's first groom</span>
+        </div>
+
+        <div class="p-tile">
+          <img src="teddy.png" alt="Teddy bear cut">
+          <span class="p-label">Teddy bear cut</span>
+        </div>
+
+        <div class="p-tile">
+          <img src="wash.png" alt="Wash and dry">
+          <span class="p-label">Wash &amp; dry</span>
+        </div>
+      </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-band" id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Contact</div>
+        <h2>Come say hello</h2>
+        <p>Bookings fill up fast call, message, or drop by to check availability for your pup.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div>
+            <h3>Let's get your pup booked in</h3>
+            <p class="small">We usually reply within the day.</p>
+          </div>
+
+          <div class="c-item">
+            <div class="ic">📍</div>
+            <div>
+              <div class="c-label">Address</div>
+              <div class="c-val">Fusion Cct, Cranbourne West VIC 3977</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="ic">📞</div>
+            <div>
+              <div class="c-label">Phone</div>
+              <div class="c-val">0426 671 341</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="ic">🕒</div>
+            <div>
+              <div class="c-label">Hours</div>
+              <div class="c-val">By appointment · opens 10am</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="ic">⭐</div>
+            <div>
+              <div class="c-label">Rating</div>
+              <div class="c-val">5.0 from 36 Google reviews</div>
+            </div>
+          </div>
+
+          <a href="tel:0426671341" class="btn btn-primary btn-block">Call to book</a>
+        </div>
+
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=Fusion+Cct,+Cranbourne+West+VIC+3977&output=embed" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Pawerpet Grooming Salon location">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#top" class="logo">
+            <img src="logo.png" alt="Pawerpet Grooming Salon Logo" class="logo-img">
+            <span>
+              Pawerpet
+              <span class="sub">Grooming Salon</span>
+            </span>
+          </a>
+          <p>A cozy, home-based grooming studio in Cranbourne West giving every breed a personalised, stylish cut with
+            patience, care and love.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="#about">About</a>
+          <a href="#services">Services &amp; pricing</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#portfolio">Portfolio</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:0426671341">0426 671 341</a>
+          <p>Fusion Cct, Cranbourne West VIC 3977</p>
+          <a href="https://www.instagram.com/pawerpet.grooming/" target="_blank" rel="noopener">Instagram ↗</a>
+        </div>
+        <div class="footer-col">
+          <h4>Hours</h4>
+          <p>By appointment</p>
+          <p>Opens 10am</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Pawerpet Grooming Salon. All rights reserved.</span>
+        <span>Made with 🐾 in Cranbourne West</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Testimonial carousel: shows 3 cards, slides one at a time, autoplay + dots
+    (function () {
+      const track = document.getElementById('tTrack');
+      const dotsWrap = document.getElementById('tDots');
+      const cards = track.children.length;
+      const visible = window.innerWidth <= 860 ? 1 : 3;
+      const slides = Math.max(cards - visible + 1, 1);
+      let index = 0;
+
+      for (let i = 0; i < slides; i++) {
+        const d = document.createElement('button');
+        if (i === 0) d.classList.add('active');
+        d.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(d);
+      }
+
+      function goTo(i) {
+        index = (i + slides) % slides;
+        const cardWidth = track.children[0].getBoundingClientRect().width;
+        const gap = 24;
+        track.style.transform = `translateX(-${index * (cardWidth + gap)}px)`;
+        [...dotsWrap.children].forEach((d, di) => d.classList.toggle('active', di === index));
+      }
+
+      let timer = setInterval(() => goTo(index + 1), 4500);
+      dotsWrap.addEventListener('click', () => { clearInterval(timer); timer = setInterval(() => goTo(index + 1), 4500); });
+    })();
+  </script>
+
+</body>
+
+</html>
